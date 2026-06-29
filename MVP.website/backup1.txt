@@ -1,0 +1,192 @@
+const movies = [
+  {
+    title: "Evil Dead Burn",
+    year: "2026",
+    image:
+      "https://image.tmdb.org/t/p/original/ztadKzIIR0ERYqpHteaPFtk7inP.jpg",
+  },
+  {
+    title: "Moana",
+    year: "2026",
+    image:
+      "https://image.tmdb.org/t/p/original/zKVgiv5qHCvCLT4A2ymJi5QeXDH.jpg",
+  },
+  {
+    title: "The Odyssey",
+    year: "2026",
+    image:
+      "https://image.tmdb.org/t/p/original/pe5cCoX5iIb5IWKPsbPkCwjLFHt.jpg",
+  },
+  {
+    title: "Spider-Man: Brand New Day",
+    year: "2026",
+    image:
+      "https://image.tmdb.org/t/p/original/yyB2VJEW3an2xCdcYCPQhn9QERR.jpg",
+  },
+  {
+    title: "Minions & Monsters",
+    year: "2026",
+    image:
+      "https://image.tmdb.org/t/p/original/s2IruLQG6577vX9SBMhuoEqK4WF.jpg",
+  },
+  {
+    title: "Toy Story 5",
+    year: "2026",
+    image:
+      "https://image.tmdb.org/t/p/original/sfQtVlIHljToOwYjhe21KPGzZWK.jpg",
+  },
+  {
+    title: "Supergirl",
+    year: "2026",
+    image:
+      "https://image.tmdb.org/t/p/w500/xhei2GX9L2H1eQlrHeFw44VNLd1.jpg",
+  },
+  {
+    title: "Masters of the Universe",
+    year: "2026",
+    image:
+      "https://image.tmdb.org/t/p/original/vd1UJE1fYTLQX2z8ulhf8U2uo5E.jpg",
+  },
+  {
+    title: "Scary Movie",
+    year: "2026",
+    image:
+      "https://image.tmdb.org/t/p/original/reZ8NInXjMkkaOpUHcI3Pn7iaRN.jpg",
+  },
+  {
+    title: "Disclosure Day",
+    year: "2026",
+    image:
+      "https://image.tmdb.org/t/p/original/AnJ8IQJI23hNpYXVNaythu061Ru.jpg",
+  },
+  {
+    title: "The Mandalorian and Grogu",
+    year: "2026",
+    image:
+      "https://image.tmdb.org/t/p/original/5Vi8dSauVwH1HOsiZceDMbRr1Ca.jpg",
+  },
+  {
+    title: "Leviticus",
+    year: "2026",
+    image:
+      "https://image.tmdb.org/t/p/original/cu0XnXLzJGPeI0msCoJKgnEecKz.jpg",
+  },
+  {
+    title: "The Death of Robin Hood",
+    year: "2026",
+    image:
+      "https://image.tmdb.org/t/p/original/4cD7KeABHyzeJmzdA6QKe36fp2d.jpg",
+  },
+  {
+    title: "The Breadwinner",
+    year: "2026",
+    image:
+      "https://image.tmdb.org/t/p/original/4apG9Xk6HQvV48JKEjSUeiebju7.jpg",
+  },
+  {
+    title: "Pressure",
+    year: "2026",
+    image:
+      "https://image.tmdb.org/t/p/original/gFjEggtrejCN79r6SXRjM269OtG.jpg",
+  },
+  {
+    title: "Obsession",
+    year: "2026",
+    image:
+      "https://image.tmdb.org/t/p/original/bRwnj8WEKBCvmfeUNOukJPwB43K.jpg",
+  },
+  {
+    title: "Backrooms",
+    year: "2026",
+    image:
+      "https://image.tmdb.org/t/p/original/rhGx6E3qRNMgj3i5su2oukNHwIQ.jpg",
+  },
+  {
+    title: "The Furious",
+    year: "2026",
+    image:
+      "https://image.tmdb.org/t/p/original/zP19YO60jwEsfKd5Qf1UvA5uJu8.jpg",
+  },
+  {
+    title: "Girls Like Girls",
+    year: "2026",
+    image:
+      "https://image.tmdb.org/t/p/original/lFjtAAK5jCPXdcKIgpVJ54Hm0G0.jpg",
+  },
+];
+
+
+export default function Home() {
+  return (
+    <main className="min-h-screen bg-black text-white">
+
+      <section className="h-screen flex flex-col justify-center px-12 bg-gradient-to-b from-black via-gray-900 to-black">
+
+        <h1 className="text-7xl font-extrabold mb-6">
+          Mystic Cinema
+        </h1>
+
+        <p className="text-xl text-gray-300 max-w-xl mb-8">
+          Draft your ultimate movie lineup.
+          Compete with friends and prove your movie taste.
+        </p>
+
+        <button className="bg-red-600 px-8 py-4 rounded-lg text-xl font-bold w-fit hover:bg-red-700 transition">
+          Select Movies
+        </button>
+
+      </section>
+
+
+      <section className="px-12 pb-20">
+
+        <h2 className="text-3xl font-bold mb-6">
+          Trending Movies
+        </h2>
+
+
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+
+          {movies.map((movie) => (
+
+            <div
+              key={movie.title}
+              className="
+              bg-gray-900 
+              rounded-xl 
+              overflow-hidden 
+              hover:scale-105 
+              transition 
+              cursor-pointer"
+            >
+
+              <img
+                src={movie.image}
+                alt={movie.title}
+                className="h-80 w-full object-cover"
+              />
+
+
+              <div className="p-4">
+
+                <h3 className="font-bold">
+                  {movie.title}
+                </h3>
+
+                <p className="text-gray-400">
+                  {movie.year}
+                </p>
+
+              </div>
+
+            </div>
+
+          ))}
+
+        </div>
+
+      </section>
+
+    </main>
+  );
+}

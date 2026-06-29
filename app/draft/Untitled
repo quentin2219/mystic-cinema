@@ -1,0 +1,149 @@
+"use client";
+
+import { useState } from "react";
+
+const supergirl = {
+  title: "Supergirl",
+  tier: "Blockbuster",
+  image: "https://image.tmdb.org/t/p/w500/xhei2GX9L2H1eQlrHeFw44VNLd1.jpg",
+  critics: "57%",
+  audience: "76%",
+  director: "Craig Gillespie",
+  budget: "$170 million",
+  releaseDate: "June 26, 2026",
+};
+
+export default function DraftPage() {
+  const [showInfo, setShowInfo] = useState(false);
+  const [selected, setSelected] = useState(false);
+
+  function addToLineup() {
+    setSelected(true);
+    setShowInfo(false);
+  }
+
+  return (
+    <main className="min-h-screen bg-black px-6 py-8 text-white md:px-8 md:py-10">
+      <section className="mx-auto max-w-5xl">
+        <p className="text-lg tracking-[0.35em] text-red-500 md:text-xl">
+          DRAFT ROOM TEST
+        </p>
+
+        <h1 className="mt-3 text-5xl tracking-widest md:text-8xl">
+          Blockbusters
+        </h1>
+
+        <p className="mt-4 font-sans text-gray-400">
+          Tap the movie card to view details, then add it to your lineup.
+        </p>
+
+        {selected && (
+          <div className="mt-6 rounded-2xl border border-green-500 bg-green-950/30 p-4 font-sans text-green-300">
+            ✅ Selected. Nice pick — now choose your Upcoming Movie.
+          </div>
+        )}
+
+        <div className="mt-10 w-52">
+          <button
+            onClick={() => setShowInfo(true)}
+            className={`group relative overflow-hidden rounded-2xl bg-zinc-950 text-left transition duration-300 hover:-translate-y-2 ${
+              selected
+                ? "scale-105 ring-4 ring-green-500 shadow-[0_0_45px_rgba(34,197,94,0.45)]"
+                : "shadow-[0_0_25px_rgba(0,0,0,0.5)] hover:shadow-[0_0_35px_rgba(220,38,38,0.35)]"
+            }`}
+          >
+            {selected && (
+              <div className="absolute left-3 top-3 z-20 rounded-full bg-green-500 px-3 py-1 font-sans text-sm font-bold text-black">
+                ✓ Selected
+              </div>
+            )}
+
+            <img
+              src={supergirl.image}
+              alt={supergirl.title}
+              className="h-72 w-full object-cover transition duration-300 group-hover:scale-105"
+            />
+
+            <div className="p-4">
+              <p className="text-sm tracking-[0.25em] text-red-500">
+                {supergirl.tier}
+              </p>
+              <h2 className="mt-1 text-3xl tracking-widest">
+                {supergirl.title}
+              </h2>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      {showInfo && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 px-4 py-6 backdrop-blur-sm">
+          <div className="relative max-h-[90vh] w-full max-w-sm overflow-y-auto rounded-3xl border border-red-900/60 bg-zinc-950 shadow-[0_0_60px_rgba(220,38,38,0.35)] md:max-w-md">
+            <button
+              onClick={() => setShowInfo(false)}
+              className="absolute right-5 top-4 z-20 font-sans text-3xl text-gray-300 hover:text-white"
+            >
+              ×
+            </button>
+
+            <img
+              src={supergirl.image}
+              alt={supergirl.title}
+              className="h-48 w-full object-cover md:h-56"
+            />
+
+            <div className="p-5 md:p-6">
+              <p className="text-base tracking-[0.3em] text-red-500">
+                {supergirl.tier}
+              </p>
+
+              <h2 className="mt-2 text-4xl tracking-widest md:text-5xl">
+                {supergirl.title}
+              </h2>
+
+              <div className="mt-5 grid grid-cols-2 gap-3 font-sans">
+                <div className="rounded-xl bg-black p-3">
+                  <p className="text-sm text-gray-500">🍅 Critics</p>
+                  <p className="mt-1 text-2xl font-bold">{supergirl.critics}</p>
+                </div>
+
+                <div className="rounded-xl bg-black p-3">
+                  <p className="text-sm text-gray-500">🍿 Audience</p>
+                  <p className="mt-1 text-2xl font-bold">
+                    {supergirl.audience}
+                  </p>
+                </div>
+
+                <div className="rounded-xl bg-black p-3">
+                  <p className="text-sm text-gray-500">🎬 Director</p>
+                  <p className="mt-1 font-bold">{supergirl.director}</p>
+                </div>
+
+                <div className="rounded-xl bg-black p-3">
+                  <p className="text-sm text-gray-500">💵 Budget</p>
+                  <p className="mt-1 font-bold">{supergirl.budget}</p>
+                </div>
+
+                <div className="col-span-2 rounded-xl bg-black p-3">
+                  <p className="text-sm text-gray-500">📅 Release Date</p>
+                  <p className="mt-1 font-bold">{supergirl.releaseDate}</p>
+                </div>
+              </div>
+
+              <button
+                onClick={addToLineup}
+                className={`mt-5 w-full rounded-xl px-8 py-4 text-2xl tracking-widest transition ${
+                  selected
+                    ? "bg-green-500 text-black shadow-[0_0_30px_rgba(34,197,94,0.5)]"
+                    : "bg-red-600 text-white shadow-[0_0_30px_rgba(220,38,38,0.55)] hover:bg-red-700"
+                }`}
+              >
+                {selected ? "✓ Selected" : "Select Movie"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </main>
+  );
+}
